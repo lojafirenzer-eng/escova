@@ -1,0 +1,26 @@
+// Identificação institucional e canais oficiais de atendimento da Candy Brush.
+export const COMPANY_INFO = {
+  brandName: "Candy Brush",
+  legalName: "Candy Brush Brasil",
+  cnpj: "",
+  cnpjFormatted: "Loja oficial Candy Brush Brasil",
+  salesPhone: "",
+  salesPhoneHref: "mailto:candybrush@centralclientebrasil.com",
+  landlinePhone: "",
+  landlinePhoneHref: "mailto:candybrush@centralclientebrasil.com",
+  supportEmail: "candybrush@centralclientebrasil.com",
+  adminEmail: "candybrush@centralclientebrasil.com",
+  privacyEmail: "candybrush@centralclientebrasil.com",
+  dpoLabel: "Atendimento de Privacidade (LGPD)",
+  distributionLabel: "Centro de expedição",
+  districtLabel: "São Paulo – SP",
+  streetAddress: "São Paulo – SP, Brasil",
+  physicalStoreNote: "Atendimento 100% online",
+  address: "Envio nacional a partir de São Paulo – SP",
+  supportHours: "Segunda a sexta-feira, das 9h às 18h (horário de Brasília)",
+  paymentBrands: ["Pix", "Visa", "Mastercard", "Elo", "American Express"],
+  shippingRuleShort: "Envio para todo o Brasil",
+  shippingRuleFull:
+    "Frete grátis (Correios Econômico) para todo o Brasil em qualquer kit, com opções de Correios SEDEX e Expresso VIP no checkout.",
+  dispatchRule: "Despacho em até 24 horas úteis após a confirmação do pagamento, com código de rastreio.",
+} as const;

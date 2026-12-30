@@ -50,8 +50,8 @@ const IMG = {
   cena08: '/assets/aistudio/imgi_18_cena-08_d32bb6e4.jpg',
   cena09: '/assets/aistudio/imgi_19_cena-09_c479a1be.jpg',
   cena10: '/assets/aistudio/imgi_20_cena-10_172bec21.jpg',
-  kit3: '/src/assets/images/kit_tres_escovas_catalogo_1798652515387.jpg',
-  penteBrinde: '/src/assets/images/pente_limpeza_brinde_1798645377830.jpg',
+  kit3: '/assets/candybrush/kit_tres_escovas_catalogo_1798652515387.jpg',
+  penteBrinde: '/assets/candybrush/pente_limpeza_brinde_1798645377830.jpg',
 };
 
 const CATEGORY = '2441';

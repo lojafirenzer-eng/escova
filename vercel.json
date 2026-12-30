@@ -1,4 +1,10 @@
 {
+  "crons": [
+    {
+      "path": "/api/rastreio/atualizar",
+      "schedule": "0 * * * *"
+    }
+  ],
   "headers": [
     {
       "source": "/feed.csv",
@@ -23,12 +29,6 @@
         { "key": "Cache-Control", "value": "public, max-age=300" },
         { "key": "Access-Control-Allow-Origin", "value": "*" }
       ]
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/((?!api/|assets/|src/assets/|feed\\.csv$|feed\\.xml$|catalog\\.xml$|feed\\.json$|.*\\..*).*)",
-      "destination": "/index.html"
     }
   ]
 }
