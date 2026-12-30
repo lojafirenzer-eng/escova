@@ -50,6 +50,12 @@ import {
 } from './server/orders/tracking.js';
 import { getPaymentGatewayConfig, getPaymentGatewaysStatus } from './server/paymentConfig.js';
 import {
+  generateCatalogCsvFeed,
+  generateCatalogJsonFeed,
+  generateMerchantXmlFeed,
+  getFeedBaseUrl,
+} from './server/feed.js';
+import {
   createVtxPagPixCharge,
   fetchVtxPagStatus,
   mapVtxPagWebhookEventToStatus,
@@ -226,8 +232,41 @@ async function startServer() {
       supabaseConfigured: isSupabaseConfigured(),
       resendConfigured: Boolean(readEnv('RESEND_API_KEY')),
       gateway: getPaymentGatewaysStatus().activeProvider,
+      feedBaseUrl: getFeedBaseUrl(),
     });
   });
+
+  // -------------------------------------------------------------------------
+  // SCHEDULED PRODUCT CATALOG FEED ROUTES (Google Merchant / Meta / TikTok)
+  // -------------------------------------------------------------------------
+  const sendXmlFeed = (_req: Request, res: Response) => {
+    const xml = generateMerchantXmlFeed(getFeedBaseUrl());
+    res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=300');
+    res.send(xml);
+  };
+  app.get('/feed.xml', sendXmlFeed);
+  app.get('/api/feed.xml', sendXmlFeed);
+  app.get('/catalog.xml', sendXmlFeed);
+  app.get('/google-merchant.xml', sendXmlFeed);
+
+  const sendCsvFeed = (_req: Request, res: Response) => {
+    const csv = generateCatalogCsvFeed(getFeedBaseUrl());
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', 'inline; filename="candy-brush-feed.csv"');
+    res.setHeader('Cache-Control', 'public, max-age=300');
+    res.send(csv);
+  };
+  app.get('/feed.csv', sendCsvFeed);
+  app.get('/api/feed.csv', sendCsvFeed);
+
+  const sendJsonFeed = (_req: Request, res: Response) => {
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=300');
+    res.json(generateCatalogJsonFeed(getFeedBaseUrl()));
+  };
+  app.get('/feed.json', sendJsonFeed);
+  app.get('/api/feed.json', sendJsonFeed);
 
   // -------------------------------------------------------------------------
   // PUBLIC PAYMENT GATEWAY ROUTES (LiberPay primary, VtxPag fallback)

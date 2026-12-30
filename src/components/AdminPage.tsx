@@ -426,6 +426,50 @@ export function AdminPage({ onBackToStore }: { onBackToStore: () => void }) {
           </div>
         </div>
 
+        {/* Scheduled Feed Shortcut */}
+        <div className="rounded-xl bg-white border border-[#EEDAE3] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="text-xs space-y-0.5 min-w-0">
+            <div className="font-bold text-sm text-[#1C1418]">
+              Feed programado de catálogo (20 produtos)
+            </div>
+            <div className="font-mono text-[11px] text-[#963F68] break-all">
+              https://candybrush.croca.site/feed.xml
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <a
+              href="/feed.xml"
+              target="_blank"
+              rel="noreferrer"
+              className="px-3 py-1.5 rounded-lg border border-[#EEDAE3] hover:border-[#963F68] text-xs font-semibold"
+            >
+              XML
+            </a>
+            <a
+              href="/feed.csv"
+              target="_blank"
+              rel="noreferrer"
+              className="px-3 py-1.5 rounded-lg border border-[#EEDAE3] hover:border-[#963F68] text-xs font-semibold"
+            >
+              CSV
+            </a>
+            <a
+              href="/feed.json"
+              target="_blank"
+              rel="noreferrer"
+              className="px-3 py-1.5 rounded-lg border border-[#EEDAE3] hover:border-[#963F68] text-xs font-semibold"
+            >
+              JSON
+            </a>
+            <a
+              href="/catalogo"
+              className="px-3 py-1.5 rounded-lg bg-[#963F68] text-white text-xs font-semibold hover:bg-[#7D3155]"
+            >
+              Ver catálogo
+            </a>
+          </div>
+        </div>
+
         {/* Summary Counters */}
         {summary && (
           <div className="grid grid-cols-2 md:grid-cols-5 gap-3">

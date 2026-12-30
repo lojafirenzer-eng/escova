@@ -47,14 +47,17 @@ import {
   WriteReviewModal,
 } from './components/Modals';
 import { AdminPage } from './components/AdminPage';
+import { CatalogPage } from './components/CatalogPage';
 
 const STORAGE_ORDERS = 'candybrush_orders_v1';
 const STORAGE_REVIEWS = 'candybrush_reviews_v1';
 
 export default function App() {
-  const [isAdminRoute, setIsAdminRoute] = useState(() =>
-    typeof window !== 'undefined' && window.location.pathname.startsWith('/admin')
+  const [routePath, setRoutePath] = useState(() =>
+    typeof window !== 'undefined' ? window.location.pathname : '/'
   );
+  const isAdminRoute = routePath.startsWith('/admin');
+  const isCatalogRoute = routePath.startsWith('/catalogo');
 
   // Product & Gallery State
   const [selectedKit, setSelectedKit] = useState<OfferKit>(OFERTAS[0]);
@@ -119,14 +122,19 @@ export default function App() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const rastreioParam = params.get('rastreio');
-    if (rastreioParam && !isAdminRoute) {
+    const kitParam = params.get('kit');
+    if (kitParam) {
+      const matchedKit = OFERTAS.find((k) => k.chave === kitParam);
+      if (matchedKit) setSelectedKit(matchedKit);
+    }
+    if (rastreioParam && !isAdminRoute && !isCatalogRoute) {
       setTrackInitialCode(rastreioParam);
       setTrackOpen(true);
     }
-    const onPopState = () => setIsAdminRoute(window.location.pathname.startsWith('/admin'));
+    const onPopState = () => setRoutePath(window.location.pathname);
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
-  }, [isAdminRoute]);
+  }, [isAdminRoute, isCatalogRoute]);
 
   useEffect(() => {
     const el = heroCtaRef.current;
@@ -137,7 +145,7 @@ export default function App() {
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [isAdminRoute]);
+  }, [isAdminRoute, isCatalogRoute]);
 
   const allReviews = useMemo(() => [...userReviews, ...INITIAL_REVIEWS], [userReviews]);
   const filteredReviews = useMemo(
@@ -232,8 +240,27 @@ export default function App() {
       <AdminPage
         onBackToStore={() => {
           window.history.pushState({}, '', '/');
-          setIsAdminRoute(false);
+          setRoutePath('/');
         }}
+      />
+    );
+  }
+
+  if (isCatalogRoute) {
+    return (
+      <CatalogPage
+        onBackToStore={() => {
+          window.history.pushState({}, '', '/');
+          setRoutePath('/');
+        }}
+        onSelectProduct={(kitKey) => {
+          const matchedKit = OFERTAS.find((k) => k.chave === kitKey) ?? OFERTAS[0];
+          setSelectedKit(matchedKit);
+          window.history.pushState({}, '', `/?kit=${encodeURIComponent(matchedKit.chave)}`);
+          setRoutePath('/');
+          window.setTimeout(() => scrollToSection('produto'), 80);
+        }}
+        onNotify={showToast}
       />
     );
   }
@@ -979,8 +1006,19 @@ export default function App() {
             <button
               type="button"
               onClick={() => {
+                window.history.pushState({}, '', '/catalogo');
+                setRoutePath('/catalogo');
+              }}
+              className="hover:text-[#963F68] transition-colors whitespace-nowrap"
+            >
+              Catálogo
+            </button>
+            <span className="text-[#CBBCC3]" aria-hidden="true">·</span>
+            <button
+              type="button"
+              onClick={() => {
                 window.history.pushState({}, '', '/admin');
-                setIsAdminRoute(true);
+                setRoutePath('/admin');
               }}
               className="hover:text-[#963F68] transition-colors whitespace-nowrap"
             >
